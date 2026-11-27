@@ -35,3 +35,6 @@ Thumbs.db
 .cache/
 tmp/
 temp/
+*.sqlite-wal
+*.sqlite-shm
+*.sqlite-journal
