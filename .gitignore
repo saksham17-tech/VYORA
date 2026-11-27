@@ -41,3 +41,43 @@ build/
 
 render.yaml
 DockerFile.vite/
+
+
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# local databases (health data)
+database/*.sqlite
+database/*.sqlite-shm
+database/*.sqlite-wal
+*.sqlite
+*.db
+
+# deps & build
+node_modules/
+dist/
+build/
+coverage/
+.nyc_output/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# caches
+.cache/
+tmp/
+temp/
