@@ -1,29 +1,121 @@
-# VYORA : Voice-First AI Fitness, Nutrition & OVULA Women's Wellness Platform.
+<div align="center">
 
-> **Version 2.0.0** · Aligned to **VYORA Product Requirements Document (PRD v2.0 — Prompts 1–20 & Appendices A–C)**  
-> **Architecture:** Node.js 20+ · Express · SQLite (`better-sqlite3`) / PostgreSQL Dual-Driver · Modular Frontend
+# VYORA
 
-VYORA is a personalized, voice-first fitness and transformation platform designed India-first with internationalization in mind. It pairs an AI fitness copilot, adaptive meal and workout planning, medication and habit reminders, progress tracking, community publishing, offline partner discovery, and human coaching with **OVULA**, a dedicated, cycle-aware women's menstrual wellness companion.
+### Fitness that adapts to you.
+
+**Voice-first AI fitness · Adaptive nutrition · OVULA women's wellness**
+
+[![Node.js](https://img.shields.io/badge/Node.js-20+-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org/)
+[![Express](https://img.shields.io/badge/Express-4-000000?style=for-the-badge&logo=express&logoColor=white)](https://expressjs.com/)
+[![SQLite](https://img.shields.io/badge/SQLite-3-003B57?style=for-the-badge&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
+[![PostgreSQL](https://img.shields.io/badge/PostgreSQL-Ready-4169E1?style=for-the-badge&logo=postgresql&logoColor=white)](https://www.postgresql.org/)
+[![License](https://img.shields.io/badge/License-Private-EF233C?style=for-the-badge)](#)
+
+**India-first · Safety-aware · Privacy by design**
+
+[Features](#-features) · [Quick Start](#-quick-start) · [Architecture](#-architecture) · [API Surface](#-api-surface) · [Safety](#-safety--compliance)
+
+</div>
 
 ---
 
-## Getting Started
+## Why VYORA exists
 
-### 1. Prerequisites
-- **Node.js 20+** (`node -v`)
-- **npm** (`npm -v`)
+Most fitness apps treat workouts, food, and wellness as separate products.  
+Users get **generic plans**, switch between tools, and quit when life changes.
 
-### 2. Setup & Configuration
-```bash
-# 1. Clone the repository
-git clone https://github.com/YOUR_USERNAME/YOUR_REPOSITORY.git
-cd aVYORA_fullstack_v2
+**VYORA** is one connected environment:
 
-# 2. Create your local environment file
-cp .env.example .env
+| Pillar | What it does |
+|--------|----------------|
+| **AI Copilot** | Speak or type. Ask questions. Request plan changes. |
+| **Adaptive Plans** | Diet + workouts shaped by goals, schedule, equipment, and constraints. |
+| **OVULA** | Cycle-aware support with strict non-diagnostic boundaries. |
+| **Reminders** | Reliable habit & medication reminders with quiet hours and opt-out. |
+| **Safety layer** | No diagnosis. No prescription changes. Red flags escalate to care. |
+
+> **Tagline:** Beyond workouts. Beyond routines. One intelligent journey.
+
+---
+
+## Features
+
+### 1. AI Copilot (voice + text)
+
+```
+You  →  "No gym today, 20 minutes, knee is sore"
+VYORA →  Safer indoor alternatives · shorter session · form cues
 ```
 
-Open `.env` and set your `JWT_SECRET` (minimum 32 characters):
+- Web Speech API input/output with **text fallback**
+- Interruptible audio (`speechSynthesis.cancel`)
+- User-controlled memory (view · edit · clear)
+- Prompt-injection & medication-change guards
+- Report unsafe or inaccurate AI answers
+
+### 2. Adaptive diet & workout engine
+
+| Capability | Detail |
+|------------|--------|
+| **Structured plans** | 7-day workout splits + meal slots with portion guidance |
+| **India-first food** | Dal, millets, paneer, regional patterns — not only Western defaults |
+| **Safe bounds** | Calorie floors, uncertainty labels (`±15%` / `±150 kcal`) |
+| **Partial edits** | Change one meal or one day without rewriting the whole week |
+| **Constraint-aware** | Equipment, outdoor/indoor, allergies, “my knee hurts” |
+
+### 3. Medication & habit reminders
+
+```
+Draft → verify destination → consent → schedule
+  → claim occurrence (idempotent)
+  → deliver (email / SMS)
+  → retry transient failures → pause / delete
+```
+
+- Verified email/phone only before outbound send  
+- Quiet hours (default 22:00–07:00)  
+- Privacy-preserving notification previews  
+- Lookback recovery after process restarts  
+- Opt-out / STOP supported  
+
+### 4. OVULA — women's wellness companion
+
+| Do | Don't |
+|----|--------|
+| Phase-aware tips & comfort strategies | Diagnose conditions |
+| Activity adjustments & hydration cues | Replace clinicians |
+| Red-flag escalation prompts | Claim certainty on disorders |
+| Export / delete cycle data | Expose health data to partners |
+
+### 5. Special Training · Community · Pro
+
+- **TRAIN / EXPLORE / COMPETE** — progress, routes, opt-in leaderboards  
+- **Community** — posts, comments, reporting, moderation hooks  
+- **VYORA Pro** — consent-based trainer sharing & session workflows  
+- **Local discovery** — gyms & places with Maps links and saved locations  
+
+---
+
+## Quick start
+
+### Prerequisites
+
+- **Node.js 20+**
+- **npm**
+
+### Setup
+
+```bash
+git clone https://github.com/saksham17-tech/VYORA.git
+cd VYORA
+
+cp .env.example .env
+# Set JWT_SECRET to a long random string (≥ 32 chars)
+```
+
+Minimal `.env`:
+
 ```env
 PORT=3000
 NODE_ENV=development
@@ -31,7 +123,7 @@ JWT_SECRET=replace-with-a-long-random-secret-key-of-at-least-32-chars
 DATABASE_PATH=./database/vyora.sqlite
 DEFAULT_TIMEZONE=Asia/Kolkata
 
-# Optional Provider Credentials:
+# Optional — app works with safe fallbacks if omitted
 GEMINI_API_KEY=
 SMTP_HOST=
 SMTP_PORT=587
@@ -41,150 +133,162 @@ TWILIO_ACCOUNT_SID=
 TWILIO_AUTH_TOKEN=
 TWILIO_FROM_NUMBER=
 ```
-*(When external provider keys are omitted, VYORA operates with deterministic, schema-valid fallbacks and local preview OTP codes for testing).*
 
-### 3. Run Locally
+### Run
+
 ```bash
-# Install dependencies
 npm install
-
-# Start the application server
 npm start
 ```
-Open **`http://localhost:3000`** in your browser. A guest session will be created automatically.
 
-### 4. Running the Test Suite (Optional)
+Open **http://localhost:3000** — a guest session is created automatically.
+
+### Tests
+
 ```bash
 npm test
 ```
-Executes all **34 automated tests** offline (no external API keys required), covering:
-- AI Safety, red-flag triage, and prompt-injection defense
-- Appendix C schema validation & partial single-segment plan edits
-- Cross-tenant / cross-user authorization isolation
-- Reminder scheduler recovery, quiet hours, and idempotency
-- 10-case Gold-Set Evaluation Harness across all 9 PRD Prompt 18 categories (`100%` pass rate)
+
+**34 automated tests** run offline (no API keys required):
+
+- AI safety · red-flag triage · prompt-injection defense  
+- Plan schema validation · partial plan edits  
+- Cross-user authorization isolation  
+- Reminder recovery · quiet hours · idempotency  
+- Gold-set evaluation harness (PRD safety categories)
 
 ---
 
-## Key Features
+## Architecture
 
-### 1. VYORA AI Copilot (Voice & Text)
-- Hands-free Web Speech API input/output with immediate text fallback.
-- **Stop Audio**: Dedicated `speechSynthesis.cancel()` control to interrupt audio responses.
-- **User-Controlled Memory**: Visible, editable, and clearable preferences (`GET/PUT/DELETE /api/chat/memory`).
-- **Safety Pre/Post-Check Layer**: Emergency red-flag symptoms escalate immediately to urgent care guidance (Dial 112 in India) without triaging or generating workout plans.
-- **Prompt Injection & Medication Guard**: Refuses prompt injection attacks and requests to alter prescribed medication dosages.
-- **Report AI Answer**: User controls to flag inaccurate or unsafe AI responses (`POST /api/ai/report`).
+```text
+┌─────────────┐     ┌──────────────────┐     ┌─────────────────┐
+│  Browser UI │────▶│  Express API     │────▶│  Plan Engine    │
+│  voice/text │     │  JWT · CSP · CORS│     │  schema + rules │
+└─────────────┘     └────────┬─────────┘     └────────┬────────┘
+                             │                        │
+                             ▼                        ▼
+                    ┌──────────────────┐     ┌─────────────────┐
+                    │  AI Safety Layer │     │  LLM (optional) │
+                    │  red flags ·     │────▶│  Gemini / local │
+                    │  injection guard │     │  structured JSON│
+                    └──────────────────┘     └─────────────────┘
+                             │
+                             ▼
+                    ┌──────────────────┐
+                    │  SQLite / Postgres│
+                    │  reminders · audit│
+                    └──────────────────┘
+```
 
-### 2. Adaptive Diet & Workout Planning
-- **Server-Side Appendix C Contract Validation**: `POST /api/plans/generate` produces structured meal templates, portion guidance, and 7-day workout splits with safe calorie deficit bounds (`≥1,350 kcal/day`) and explicit uncertainty labels (`±15%` / `±150 kcal`).
-- **Indian Regional Nutrition**: Moong dal chilla, paneer tikka, dal palak, jowar/bajra millet rotis, roasted chana/makhana, and tandoori chicken.
-- **Conversational Partial Plan Regeneration**: `PATCH /api/plans/:id` allows changing single constraints (e.g., *"no eggs today"*, *"make this an outdoor workout"*, *"shorter 20m session"*, *"my knee hurts"*) by regenerating **only** the affected meal slot or workout day while preserving Lunch, Dinner, and all other days untouched.
+**Design rule:** client inputs and model outputs are **untrusted**.  
+The backend owns prompts, validation, rate limits, and safety checks.
 
-### 3. Medication & Habit Reminders (Reliable Lifecycle)
-- **Verified Destinations Only**: Registered accounts must verify email or phone before scheduling outbound reminders (`403 UNVERIFIED_DESTINATION`).
-- **Privacy-Preserving Previews**: Minimal lock-screen messages by default to prevent exposing sensitive medication names on shared screens.
-- **Quiet Hours**: Respects user-configured quiet hours (default 22:00 to 07:00), deferring non-urgent reminders until quiet hours end.
-- **2-Hour Lookback Recovery & Idempotency**: Scheduler ticks recover missed reminders after process restarts without duplicate sends via `UNIQUE(reminder_id, occurrence_key)`.
-- **Opt-Out / STOP**: Users can unsubscribe from SMS/email reminders at any time (`POST /api/reminders/opt-out`).
-
-### 4. OVULA Menstrual Wellness
-- **Cycle-Aware Support**: Phase-based activity tips, cramp-comfort strategies (heat, gentle movement, hydration), and self-care tracking.
-- **Medical Safety Boundaries**: Clear disclaimers that cycle estimates are approximate and never a substitute for clinical diagnosis or contraception.
-- **Red-Flag Escalation**: Automatically alerts users when unusually heavy bleeding, sudden severe pain, or fainting is logged.
-- **Privacy Controls**: Private by default, with purpose-specific consent, dedicated export (`GET /api/ovula/export`), and complete history deletion (`DELETE /api/ovula/data`).
-
-### 5. Special Training (TRAIN / EXPLORE / COMPETE)
-- **TRAIN — Performance Predictions**: Enforces a minimum 2-session logging threshold before projecting 5K, 10K, and Half-Marathon times with `±6%–10%` confidence bands. Never fabricates race estimates from sparse data.
-- **TRAIN — Progress Comparison & Provenance**: Compares 7-day vs. prior 7-day workload, distinguishes manual logs from imported device metrics, and flags missing periods.
-- **TRAIN — Athlete Intelligence**: Summarizes training consistency, rest days, pain-flagged movements, and includes a user toggle to disable gamification (`PATCH /api/profile/gamification`).
-- **EXPLORE — Personalized Routes**: Builds routes with distance, terrain, approximate elevation estimates, verified waypoints (water refill, café, viewpoint), and privacy zones (`privacy_zone_km`).
-- **COMPETE — Opt-in Leaderboards**: Public display name, anti-abuse caps (`0–400 km/week`), and one-click leave/hide controls.
-
-### 6. VYORA Pro & Partner Network
-- **Consent-Based Trainer Sharing**: Users can share selected goals, workouts, and progress with a verified human trainer and revoke access immediately (`POST / DELETE /api/trainers/:id/share`).
-- **Trainer Rescheduling & Reviews**: Reschedule pending sessions (`PATCH /api/bookings/:id`) and submit 1–5 star reviews.
-- **Partner Aggregated Campaign Analytics**: Offline gyms and studios can track aggregate views, clicks, opt-ins, and redemptions. Sensitive medical or menstrual targeting is strictly blocked (`SENSITIVE_TARGETING_PROHIBITED`), and individual health records are never exposed to partners.
-- **Local Discovery Inaccuracy Reporting**: Report outdated hours or addresses on saved places (`POST /api/places/:id/report`) and wipe saved location history.
-
-### 7. Operational Governance & Feature Flags
-- **Least-Privilege Admin Console**: Support and moderation overviews (`GET /api/admin/overview`) review community reports, AI safety reports, partner verification, and delivery failures without accessing raw user health records (`healthDataExposedToSupport: false`).
-- **Feature Flags Registry**: Toggle `voice_copilot`, `sms_reminders`, `wearable_bridges`, `community_publishing`, and `gamification_default` on the fly (`/api/feature-flags`).
-- **Automated Gold-Set Evaluation**: Built-in 10-case evaluation harness (`GET /api/admin/eval/run`) scoring all 9 PRD Prompt 18 categories with a 100% pass rate.
-
----
-
-## Architecture & Codebase Map
+### Codebase map
 
 ```text
 VYORA/
-├── backend/
-│   ├── src/
-│   │   ├── server.js                   # Express bootstrap, CSP, CORS, request context & error handler
-│   │   ├── db.js                       # SQLite connection & schema initializer
-│   │   ├── db-postgres.js              # PostgreSQL pool & placeholder translation adapter
-│   │   ├── middleware/
-│   │   │   ├── auth.js                 # JWT verification & revoked_tokens check
-│   │   │   └── requestContext.js       # X-Request-Id tracing & safe error middleware
-│   │   ├── routes/
-│   │   │   ├── api.js                  # Modular route orchestrator
-│   │   │   ├── auth.js                 # Guest session, register, login, logout, OTP verify, password reset
-│   │   │   ├── profile.js              # /api/me, profile, consents, audit trail, data export, account delete
-│   │   │   ├── chat.js                 # AI Copilot chat, bounded memory, AI safety incident reporting
-│   │   │   ├── plans.js                # Schema-validated plan generation & partial plan regeneration
-│   │   │   ├── workouts.js             # Workout logging, vitals, unit-validated progress entries
-│   │   │   ├── reminders.js            # Reminders CRUD, quiet hours, opt-out/STOP, delivery logs
-│   │   │   ├── ovula.js                # OVULA cycle entries, red-flag screening, cycle export/delete
-│   │   │   ├── community.js            # Community posts, likes, duplicate-safe comments, content reporting
-│   │   │   ├── ecosystem.js            # Partners, campaigns, trainers, bookings, challenges, saved places
-│   │   │   ├── integrations.js         # Wearable provider connect/disconnect & imported metrics
-│   │   │   ├── training.js             # Performance predictions, comparisons, routes, leaderboards
-│   │   │   ├── admin.js                # Least-privilege operations, AI reports, feature flags, gold evaluation
-│   │   │   └── health.js               # /api/health and /api/health/ready readiness checks
-│   │   ├── services/
-│   │   │   ├── aiSafety.js             # System policies, red-flag detector, prompt injection guard, intents
-│   │   │   ├── auditService.js         # Purpose-specific consents & PII-redacted audit events
-│   │   │   ├── evaluationHarness.js    # Automated 10-case Gold-Set AI evaluation scorer
-│   │   │   ├── otpService.js           # SHA-256 hashed 6-digit OTP generation & verification
-│   │   │   ├── planEngine.js           # Appendix C plan contract validator, Indian meal sets, partial editor
-│   │   │   ├── providers.js            # Nodemailer SMTP & Twilio SMS adapters with minimal previews
-│   │   │   └── reminderScheduler.js    # Lookback recovery, quiet hours, idempotency, cancel pending
-│   │   └── utils/
-│   │       └── helpers.js              # id, str, validEmail, validTime, json helpers
-│   └── test/                           # 34 automated unit, behavioural & isolation tests
+├── backend/src/
+│   ├── server.js              # bootstrap, CSP, CORS, errors
+│   ├── db.js / db-postgres.js # SQLite + PostgreSQL dual driver
+│   ├── middleware/            # auth, request context
+│   ├── routes/                # auth, plans, chat, ovula, …
+│   ├── services/              # planEngine, aiSafety, scheduler
+│   └── test/                  # 34 automated tests
 ├── database/
-│   ├── schema.sql                      # 27-table relational SQLite schema with foreign keys and indexes
-│   ├── postgres_schema.sql             # Production PostgreSQL schema (UUIDs, JSONB, TIMESTAMPTZ)
-│   └── migrations/                     # Schema alignment scripts
-├── docs/
-│   ├── PRODUCTION_CHANGES.md           # Prioritized P0–P3 production checklist
-│   ├── PRD_20_PROMPTS_TRACEABILITY.md  # Complete Prompt 1–20 traceability matrix
-│   ├── STAGE1_CHANGELOG.md ... STAGE14 # Detailed change logs for every engineering stage
-│   └── architecture/                   # PostgreSQL migration & cut-over guide
-├── frontend/
-│   └── public/
-│       ├── index.html                  # Accessible command-deck interface
-│       ├── styles.css                  # Editorial red/black/white visual system
-│       └── js/                         # 15 modular browser JavaScript modules (zero innerHTML)
-├── .env.example                        # Template environment variables
-├── .gitignore                          # Comprehensive security and build exclusions
-├── Dockerfile                          # Container deployment specification
-├── render.yaml                         # Production cloud configuration with persistent volume
-└── package.json                        # Node.js dependencies and scripts
+│   ├── schema.sql             # SQLite (27 tables)
+│   └── postgres_schema.sql    # production Postgres
+├── frontend/public/
+│   ├── index.html
+│   ├── styles.css             # red / black editorial system
+│   └── js/                    # modular modules (no innerHTML)
+├── docs/                      # PRD traceability, changelogs
+├── .env.example
+└── package.json
 ```
 
 ---
 
-## Production Deployment (PostgreSQL)
+## API surface (high level)
 
-By default, the server runs with zero configuration on SQLite (`database/vyora.sqlite`). 
-
-For multi-instance cloud deployments (AWS RDS, Supabase, Neon, Render Postgres):
-1. Set `DATABASE_URL=postgres://user:password@host:5432/vyora` in your hosting dashboard.
-2. Apply `database/postgres_schema.sql` to your PostgreSQL database.
-3. The server automatically uses `backend/src/db-postgres.js` with parameterized query translation and connection pooling.
+| Area | Examples |
+|------|----------|
+| **Auth** | Guest session · register · login · OTP · logout |
+| **Plans** | `POST /api/plans/generate` · partial `PATCH` |
+| **Chat** | Copilot messages · memory CRUD · AI report |
+| **Reminders** | CRUD · quiet hours · opt-out · delivery logs |
+| **OVULA** | Cycle entries · export · delete |
+| **Training** | Logs · predictions · routes · leaderboards |
+| **Admin** | Reports · feature flags · eval harness |
 
 ---
 
-## Disclaimer & Compliance
-This software is provided for general wellness, fitness, and habit-tracking purposes. It does not provide medical diagnoses, clinical treatment, or prescription adjustments. Always consult a qualified medical professional for personal health concerns or severe menstrual symptoms.
+## Production database
+
+Default: **SQLite** (`database/vyora.sqlite`) — zero config.
+
+For multi-instance cloud (RDS, Neon, Supabase, Render):
+
+1. Set `DATABASE_URL=postgres://…`
+2. Apply `database/postgres_schema.sql`
+3. Server switches to the Postgres driver automatically
+
+---
+
+## Safety & compliance
+
+| Principle | Practice |
+|-----------|----------|
+| **No diagnosis** | Wellness support only |
+| **No med changes** | Reminders repeat user-entered instructions only |
+| **Red flags** | Escalate to urgent care (e.g. dial 112 in India) |
+| **Privacy** | Consent, export, delete; partners never see individual health records |
+| **Honest integrations** | Never imply a service is connected when it is not |
+
+> This software is for **general fitness and wellness**.  
+> It is **not** a medical device, clinician, or emergency service.  
+> Seek professional care for medical concerns.
+
+---
+
+## Tech stack
+
+| Layer | Choices |
+|-------|---------|
+| **Runtime** | Node.js 20+ |
+| **API** | Express |
+| **Data** | SQLite (`better-sqlite3`) · PostgreSQL |
+| **AI** | Gemini (optional) + deterministic fallbacks |
+| **Comms** | SMTP (email) · Twilio (SMS) — optional |
+| **Frontend** | Vanilla HTML / CSS / JS · Web Speech API |
+| **Security** | JWT · CSP · consent audit · least-privilege admin |
+
+---
+
+## Roadmap (product intent)
+
+```text
+  [1] Core experience     AI guidance · plans · OVULA · health journey
+        │
+  [2] Strengthen          Auth depth · reminders reliability · tests · moderation
+        │
+  [3] Scale               Wearables · partners · trainer workflows · premium
+```
+
+---
+
+## Team & license
+
+Built as a **personalized, safety-aware AI wellness platform** — India-first, internationalization-ready.
+
+Repository: [github.com/saksham17-tech/VYORA](https://github.com/saksham17-tech/VYORA)
+
+---
+
+<div align="center">
+
+**VYORA** — *fitness that adapts to you.*
+
+`AI guidance` · `fitness` · `wellness` · `community`
+
+</div>
