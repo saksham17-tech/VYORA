@@ -20,6 +20,10 @@ const root = path.resolve(__dirname, '../../');
 export const app = express();
 const PORT = Number(process.env.PORT || 3000);
 
+if (process.env.NODE_ENV === 'production') {
+  app.set('trust proxy', 1);
+}
+
 app.disable('x-powered-by');
 app.use(requestContext);
 app.use(helmet({
@@ -27,11 +31,12 @@ app.use(helmet({
     useDefaults: true,
     directives: {
       'default-src': ["'self'"],
-      'script-src': ["'self'"],
+      'script-src': ["'self'", 'https://accounts.google.com'],
+      'frame-src': ["'self'", 'https://accounts.google.com'],
       'style-src': ["'self'", "'unsafe-inline'"],
       'img-src': ["'self'", 'data:', 'https:'],
       'media-src': ["'self'"],
-      'connect-src': ["'self'"],
+      'connect-src': ["'self'", 'https://accounts.google.com', 'https://oauth2.googleapis.com'],
       'font-src': ["'self'"],
       'object-src': ["'none'"],
       'base-uri': ["'self'"],
